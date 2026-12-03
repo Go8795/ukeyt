@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Зоогостиница «У Кейт»: оставить заявку на бронь</title>
+<meta name="description" content="Зоогостиница «У Кейт». Питомец гостит, пока вы в отъезде. Заявка в Телеграме за пару минут.">
+<meta name="theme-color" content="#E4CBA6">
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+:root {
+  color-scheme: light;
+  --kraft: #E4CBA6;
+  --kraft-2: #D2B183;
+  --paper: #FFF9EE;
+  --paper-2: #F3E6CF;
+  --ink: #241B14;
+  --ink-2: #4E3F34;
+  --red: #B43226;
+  --string: #6B4F36;
+  --line: rgba(36, 27, 20, .24);
+  --display: "Oswald", "Bahnschrift", "DIN Alternate", "Roboto Condensed", "Arial Narrow", "PT Sans Narrow", sans-serif-condensed, system-ui, sans-serif;
+  --body: "Golos Text", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --hand: "Caveat", "Segoe Script", "Comic Sans MS", cursive;   /* пометки от руки: пустые места на бирке, подписи на фото */
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--kraft); color: var(--ink);
+  font: 400 17px/1.6 var(--body);
+  scrollbar-color: var(--ink-2) var(--kraft);
+}
+::selection { background: var(--red); color: var(--paper); }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; border-radius: 6px; }
+a { color: inherit; text-decoration-color: var(--red); text-decoration-thickness: 2px; text-underline-offset: .18em; }
+[hidden] { display: none !important; }
+input { caret-color: var(--red); font: inherit; color: inherit; }
+h1, h2, h3 { margin: 0; font-family: var(--display); font-stretch: 87.5%; font-weight: 700; text-transform: uppercase; line-height: 1.02; letter-spacing: -.015em; text-wrap: balance; }
+h1 { font-size: clamp(2.6rem, 9.5vw, 5.4rem); }
+h2 { font-size: clamp(1.85rem, 6.2vw, 3.1rem); }
+.wrap { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
+section { padding: 72px 0 24px; }
+.lead { max-width: 52ch; margin: 18px 0 0; font-size: 1.1rem; color: var(--ink-2); text-wrap: pretty; }
+
+.ic { display: inline-block; width: 1.15em; height: 1.15em; flex: none; background: currentColor; vertical-align: -.22em;
+  -webkit-mask: var(--m) center / contain no-repeat; mask: var(--m) center / contain no-repeat; }
+.ic--check { --m: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12.5l5 5L20 6.5'/%3E%3C/svg%3E"); }
+.ic--arrow { --m: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12h15M13 6l6 6-6 6'/%3E%3C/svg%3E"); }
+.ic--camera { --m: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='7' width='18' height='13' rx='3'/%3E%3Cpath d='M8 7l1.6-3h4.8L16 7'/%3E%3Ccircle cx='12' cy='13' r='4'/%3E%3C/svg%3E"); }
+.ic--pin { --m: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z'/%3E%3Ccircle cx='12' cy='10' r='2.5'/%3E%3C/svg%3E"); }
+.ic--send { --m: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 3L10 14M21 3l-7 18-4-7-7-4z'/%3E%3C/svg%3E"); }
+.ic--paw { --m: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linejoin='round'%3E%3Cellipse cx='12' cy='16.2' rx='4.6' ry='3.7'/%3E%3Ccircle cx='6' cy='10.6' r='1.9'/%3E%3Ccircle cx='10' cy='7' r='1.9'/%3E%3Ccircle cx='14' cy='7' r='1.9'/%3E%3Ccircle cx='18' cy='10.6' r='1.9'/%3E%3C/svg%3E"); }
+
+/* Шапка */
+.top { position: sticky; top: 0; z-index: 5; background: var(--kraft); border-bottom: 2px dashed var(--line); }
+.top .wrap { display: flex; align-items: center; gap: 18px; min-height: 62px; }
+.brand { display: flex; flex: none; align-items: baseline; gap: 12px; margin-right: auto; white-space: nowrap; text-decoration: none; }
+.brand b { font-family: var(--display); font-stretch: 87.5%; font-size: 1.4rem; font-weight: 700; letter-spacing: .02em; text-transform: uppercase; }
+.brand span { display: none; color: var(--ink-2); font-size: .92rem; }
+.nav { display: none; gap: 22px; font-size: .92rem; }
+.nav a { text-decoration: none; color: var(--ink-2); }
+.nav a:hover { color: var(--ink); text-decoration: underline; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: .5em; min-height: 48px; padding: 10px 20px; border: 0; border-radius: 12px;
+  background: var(--red); color: var(--paper); font: 700 1rem/1.2 var(--body); text-decoration: none; cursor: pointer; transition: transform .15s ease-out, background .15s; }
+.btn:hover { background: #9C2A1F; transform: translateY(-1px); }
+.btn:active { transform: translateY(1px) scale(.985); }
+.btn:focus-visible { outline-color: var(--ink); }
+.pill { display: inline-flex; align-items: center; gap: .45em; min-height: 40px; padding: 6px 14px; border: 2px solid var(--ink); border-radius: 999px; font-weight: 700; font-size: .92rem; text-decoration: none; }
+
+/* Плашка черновика. На телефоне она уходит под бирку, чтобы кнопка брони была в первом экране. */
+.tape { order: 3; display: flex; gap: 12px; align-items: flex-start; margin: 6px 0 0; padding: 12px 16px; background: var(--paper-2); color: var(--ink-2); font-size: .92rem;
+  border-left: 2px dashed var(--line); border-right: 2px dashed var(--line); transform: rotate(-.6deg); }
+.tape b { color: var(--ink); }
+.tape .ic { margin-top: .22em; }
+
+/* Первый экран: заголовок и бирка. На телефоне порядок: заголовок → бирка → пояснение. */
+.hero { padding-top: 28px; }
+.hero .wrap { display: grid; gap: 22px; align-items: center; }
+.say { display: contents; }
+.sub { order: 3; }
+.tag { order: 2; }
+.stickers { display: flex; flex-wrap: wrap; gap: 10px; margin: 26px 0 0; padding: 0; list-style: none; }
+.stickers li { padding: 7px 12px 7px 10px; background: var(--paper); border-radius: 8px; font-size: .92rem; font-weight: 600; box-shadow: 0 4px 10px -6px rgba(36,27,20,.5); }
+.stickers li:nth-child(2) { transform: rotate(-2deg); }
+.stickers li:nth-child(3) { transform: rotate(1.5deg); }
+.stickers .ic { color: var(--red); margin-right: .35em; }
+
+.tag { position: relative; margin-top: 30px; padding: 22px 22px 0; background: var(--paper); border-radius: 16px; box-shadow: 0 18px 34px -16px rgba(36,27,20,.55);
+  transform: rotate(var(--tilt, 0deg)); transform-origin: 50% 0; transition: transform .25s ease-out; }
+.tag h2 { font-size: 1.4rem; text-align: center; }
+.loop { position: absolute; left: 50%; top: -27px; width: 58px; height: 34px; margin-left: -29px; overflow: visible; }
+.hole { width: 22px; height: 22px; margin: 6px auto 10px; border-radius: 50%; background: var(--kraft); box-shadow: inset 0 2px 3px rgba(36,27,20,.4); }
+.row { padding: 16px 0; border-bottom: 2px solid var(--line); }
+.row:last-of-type { border-bottom: 0; }
+.lbl { display: block; margin-bottom: 10px; color: var(--ink-2); font-size: .82rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { position: relative; }
+.chip input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.chip span { display: inline-flex; align-items: center; gap: .4em; min-height: 46px; padding: 8px 16px; border: 2px solid var(--ink); border-radius: 999px; font-weight: 700; transition: background .12s, color .12s; }
+.chip .ic { display: none; }
+.chip input:checked + span { background: var(--ink); color: var(--paper); }
+.chip input:checked + span .ic { display: inline-block; color: var(--kraft); }
+.chip input:focus-visible + span { outline: 3px solid var(--red); outline-offset: 3px; }
+.when { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.when label { display: block; }
+input[type="date"] { width: 100%; min-height: 44px; padding: 4px 0; border: 0; border-bottom: 2px solid var(--ink); border-radius: 0; background: transparent;
+  font: 700 1.25rem/1.3 var(--display); font-stretch: 87.5%; -webkit-appearance: none; appearance: none; }
+input[type="date"]::-webkit-date-and-time-value { text-align: left; }
+input[type="date"]:focus-visible { outline: 0; border-bottom-color: var(--red); }
+input[type="date"]:invalid, input[type="date"]:out-of-range { border-bottom-color: var(--red); }
+.hint { min-height: 1.5em; margin: 8px 0 0; color: var(--red); font-size: .92rem; font-weight: 600; }
+.hint:empty { display: none; }
+.swap { padding: 0; border: 0; background: none; color: var(--red); font: inherit; font-weight: 700; text-decoration: underline; cursor: pointer; }
+
+.stub { position: relative; margin: 4px -22px 0; padding: 18px 22px 22px; border-top: 2px dashed var(--line); }
+.stub::before, .stub::after { content: ""; position: absolute; top: -12px; width: 22px; height: 22px; border-radius: 50%; background: var(--kraft); }
+.stub::before { left: -11px; }
+.stub::after { right: -11px; }
+.total { margin: 0 0 14px; font: 700 1.1rem/1.35 var(--display); font-stretch: 87.5%; text-transform: uppercase; text-align: center; }
+.total span { color: var(--ink-2); font-family: var(--body); font-weight: 600; text-transform: none; }
+.btn--big { width: 100%; min-height: 58px; font-size: 1rem; font-family: var(--display); font-stretch: 87.5%; text-transform: uppercase; letter-spacing: .02em; }
+.after { margin: 12px 0 0; color: var(--ink-2); font-size: .92rem; text-align: center; }
+.after a { display: inline-flex; align-items: center; gap: .35em; }
+
+/* Дальше: разделы */
+.perf { border: 0; border-top: 2px dashed var(--line); margin: 56px 0 0; }
+.steps { position: relative; display: grid; gap: 30px; margin: 44px 0 0; padding: 0; list-style: none; counter-reset: s; }
+.steps::before { content: ""; position: absolute; left: 13px; top: 8px; bottom: 8px; width: 0; border-left: 2px solid var(--string); }
+.steps li { position: relative; padding-left: 56px; counter-increment: s; }
+.steps li::before { content: counter(s); position: absolute; left: 0; top: -4px; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%;
+  background: var(--paper); box-shadow: inset 0 1px 3px rgba(36,27,20,.45); font: 700 .95rem/1 var(--display); font-stretch: 87.5%; }
+.steps h3 { font-size: 1.4rem; }
+.steps p { max-width: 58ch; margin: 8px 0 0; color: var(--ink-2); text-wrap: pretty; }
+
+.pack { display: grid; gap: 32px; margin-top: 44px; align-items: start; }
+.sheet { position: relative; padding: 24px 22px 22px; background: var(--paper-2); border-radius: 16px; box-shadow: 0 14px 28px -18px rgba(36,27,20,.5); }
+.items { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; }
+.item { display: grid; grid-template-columns: 26px 1fr; gap: 14px; align-items: center; padding: 10px 8px; border-radius: 10px; cursor: pointer; }
+.item:hover { background: rgba(36,27,20,.05); }
+.item input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.box { display: grid; place-items: center; width: 26px; height: 26px; border: 2px solid var(--ink); border-radius: 7px; background: var(--paper); }
+.box svg { width: 18px; height: 18px; stroke: var(--red); stroke-width: 3.4; stroke-linecap: round; stroke-linejoin: round; fill: none; stroke-dasharray: 26; stroke-dashoffset: 26; transition: stroke-dashoffset .28s ease-out; }
+.item input:checked ~ .box svg { stroke-dashoffset: 0; }
+.item input:checked ~ .txt { color: var(--ink-2); }
+.item input:focus-visible ~ .box { outline: 3px solid var(--red); outline-offset: 3px; }
+.filled { margin: 16px 0 0; color: var(--ink-2); font-size: .92rem; font-variant-numeric: tabular-nums; }
+.reset { padding: 0; border: 0; background: none; color: var(--ink-2); font: inherit; font-size: .92rem; text-decoration: underline; cursor: pointer; }
+.stamp { position: absolute; right: 14px; top: -18px; padding: 8px 16px; border: 3px solid var(--red); border-radius: 12px; outline: 2px solid var(--red); outline-offset: 3px;
+  color: var(--red); background: rgba(255,249,238,.75); font: 700 1.45rem/1.1 var(--display); font-stretch: 87.5%; letter-spacing: .08em; text-transform: uppercase;
+  transform: rotate(-11deg); mix-blend-mode: multiply; animation: stamp-in .4s cubic-bezier(.2,.9,.3,1.15) both; }
+@keyframes stamp-in { from { transform: rotate(-11deg) scale(1.8); opacity: 0; filter: blur(3px); } to { transform: rotate(-11deg) scale(1); opacity: 1; filter: blur(0); } }
+
+.fare { width: 100%; margin-top: 36px; border-collapse: collapse; background: var(--paper); border-radius: 16px; overflow: hidden; box-shadow: 0 14px 28px -18px rgba(36,27,20,.5); }
+.fare caption { padding: 20px 22px 6px; text-align: left; color: var(--ink-2); font-size: .92rem; }
+.fare th, .fare td { padding: 16px 22px; border-bottom: 2px solid var(--line); text-align: left; vertical-align: top; }
+.fare th { color: var(--ink-2); font-size: .8rem; letter-spacing: .06em; text-transform: uppercase; }
+.fare tr:last-child td { border-bottom: 0; }
+.fare td:first-child { font: 700 1.25rem/1.2 var(--display); font-stretch: 87.5%; text-transform: uppercase; }
+.fare td:nth-child(2) { white-space: nowrap; font-weight: 700; font-variant-numeric: tabular-nums; }
+.fact { font-weight: 600; }
+.blank { display: inline-block; min-width: 7ch; padding: 0 .3em; border-bottom: 2px dashed var(--line); color: var(--ink-2); font: 600 1.3em/1.2 var(--hand); text-align: center; }
+.rules { display: grid; gap: 10px; max-width: 68ch; margin: 22px 0 0; padding: 0; list-style: none; }
+.rules li { padding-left: 30px; position: relative; text-wrap: pretty; }
+.rules .ic { position: absolute; left: 0; top: .28em; color: var(--red); }
+
+.wall { position: relative; display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; margin-top: 48px; }
+.wall::before { content: ""; position: absolute; left: -20px; right: -20px; top: -22px; border-top: 2px solid var(--string); transform: rotate(-.8deg); }
+.shot { position: relative; margin: 0; padding: 10px 10px 62px; background: var(--paper); border-radius: 6px; box-shadow: 0 12px 24px -14px rgba(36,27,20,.55);
+  transition: transform .25s ease-out, box-shadow .25s ease-out; }
+.shot:nth-child(odd) { transform: rotate(-1.4deg); }
+.shot:nth-child(even) { transform: rotate(1.2deg); }
+.shot::before { content: ""; position: absolute; left: 50%; top: -8px; width: 14px; height: 14px; margin-left: -7px; border-radius: 50%; background: var(--kraft-2); box-shadow: inset 0 1px 3px rgba(36,27,20,.5); }
+.shot:hover, .shot:focus-within { z-index: 1; transform: rotate(0) scale(1.04); box-shadow: 0 26px 40px -18px rgba(36,27,20,.6); }
+.shot img, .shot .empty { display: block; width: 100%; aspect-ratio: 4 / 3; border-radius: 4px; object-fit: cover; background: var(--kraft-2); }
+.shot .empty { display: grid; place-content: center; gap: 8px; padding: 12px; color: var(--ink-2); text-align: center; font-size: .92rem; }
+.shot .empty .ic { width: 30px; height: 30px; margin: 0 auto; }
+.shot figcaption { position: absolute; left: 10px; right: 10px; bottom: 9px; color: var(--ink-2); font: 600 1.3rem/1.1 var(--hand); text-align: center; }
+
+.place { display: grid; gap: 32px; margin-top: 44px; align-items: start; }
+.card { padding: 26px 24px; background: var(--paper); border-radius: 16px; box-shadow: 0 14px 28px -18px rgba(36,27,20,.5); }
+.card h3 { margin-bottom: 8px; font-size: 1.4rem; }
+.lines { display: grid; gap: 0; margin: 8px 0 0; }
+.lines > div { display: grid; grid-template-columns: 92px 1fr; gap: 14px; padding: 13px 0; border-bottom: 2px solid var(--line); }
+.lines > div:last-child { border-bottom: 0; }
+.lines dt { color: var(--ink-2); font-size: .85rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
+.lines dd { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
+.links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
+.links a { text-decoration: none; }
+.map { display: grid; place-content: center; gap: 10px; min-height: 260px; padding: 24px; background: var(--kraft-2); border-radius: 16px; color: var(--ink); text-align: center; }
+.map .ic { width: 34px; height: 34px; margin: 0 auto; }
+
+.quiet { margin: 44px 0 0; color: var(--ink-2); }
+footer { margin-top: 72px; padding: 30px 0 40px; background: var(--kraft-2); border-top: 2px dashed var(--line); }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; color: var(--ink-2); font-size: .92rem; }
+footer a { color: var(--ink); }
+
+@media (max-width: 859px) {
+  .fare thead { display: none; }
+  .fare, .fare tbody, .fare tr, .fare td { display: block; }
+  .fare tr { padding: 14px 18px; border-bottom: 2px solid var(--line); }
+  .fare tr:last-child { border-bottom: 0; }
+  .fare td { padding: 0; border: 0; }
+  .fare td:nth-child(2) { margin-top: 4px; }
+  .fare td:nth-child(3) { margin-top: 6px; color: var(--ink-2); }
+}
+
+@media (min-width: 560px) {
+  .brand b { font-size: 1.7rem; }
+  .brand span { display: inline; }
+}
+
+@media (min-width: 860px) {
+  .wrap { padding: 0 32px; }
+  .nav { display: flex; }
+  .hero { padding-top: 28px; }
+  .hero .wrap { grid-template-columns: minmax(0, 1fr) 480px; gap: 36px 64px; }
+  .say { display: block; }
+  .sub { order: 0; }
+  .tape { order: -1; grid-column: 1 / -1; margin: 0 0 6px; }
+  .items { grid-template-columns: 1fr 1fr; column-gap: 10px; }
+  .steps { grid-template-columns: repeat(3, 1fr); gap: 40px; }
+  .steps::before { left: 14px; right: 14px; top: 13px; bottom: auto; border-left: 0; border-top: 2px solid var(--string); }
+  .steps li { padding-left: 0; padding-top: 54px; }
+  .steps li::before { top: 0; }
+  .pack { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 72px; }
+  .wall { grid-template-columns: repeat(4, 1fr); }
+  .shot:first-child { grid-column: span 2; grid-row: span 2; }
+  .shot:first-child img, .shot:first-child .empty { aspect-ratio: auto; height: 100%; }
+  .place { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 48px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+  .tag { transform: none; }
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top"><b>У Кейт</b><span>зоогостиница</span></a>
+    <nav class="nav" aria-label="Разделы">
+      <a href="#kak">Как это происходит</a>
+      <a href="#sobrat">Что взять</a>
+      <a href="#ceny">Условия и цены</a>
+      <a href="#foto">Как у нас</a>
+      <a href="#kontakty">Контакты</a>
+    </nav>
+    <a class="btn" href="#bron" data-to-form>Забронировать</a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero" aria-labelledby="h1">
+    <div class="wrap">
+      <p class="tape" id="tape"><span class="ic ic--pin" aria-hidden="true"></span><span><b>Это черновик.</b> Всё, что написано от руки с пунктиром, — заглушка: её впишем из группы ВК. Не публикуйте страницу, пока плашка не исчезнет.</span></p>
+
+      <div class="say">
+        <h1 id="h1">Пока вы в отъезде, питомец — у&nbsp;Кейт</h1>
+        <div class="sub">
+          <p class="lead">Домашняя зоогостиница<span id="city"></span>: питомец гостит в доме у семьи. Заполните бирку — откроется Телеграм, заявка уйдёт хозяйке. Ответ придёт туда же, и даты подтвердят.</p>
+          <ul class="stickers">
+            <li><span class="ic ic--paw" aria-hidden="true"></span>Заявка за пару минут</li>
+            <li><span class="ic ic--send" aria-hidden="true"></span>Ответ — в Телеграме</li>
+            <li><span class="ic ic--check" aria-hidden="true"></span>Бронь подтверждает хозяйка</li>
+          </ul>
+        </div>
+      </div>
+
+      <form class="tag" id="bron" aria-labelledby="tag-title" novalidate>
+        <svg class="loop" viewBox="0 0 58 34" aria-hidden="true"><path d="M5 34C5 4 53 4 53 34" fill="none" stroke="#6B4F36" stroke-width="2.6" stroke-linecap="round"/></svg>
+        <div class="hole" aria-hidden="true"></div>
+        <h2 id="tag-title">Бирка постояльца</h2>
+
+        <div class="row">
+          <span class="lbl" id="who-lbl">Кто едет</span>
+          <div class="chips" role="radiogroup" aria-labelledby="who-lbl">
+            <label class="chip"><input type="radio" name="who" value="cat"><span><span class="ic ic--check" aria-hidden="true"></span>Кот</span></label>
+            <label class="chip"><input type="radio" name="who" value="dog"><span><span class="ic ic--check" aria-hidden="true"></span>Пёс</span></label>
+            <label class="chip"><input type="radio" name="who" value="other"><span><span class="ic ic--check" aria-hidden="true"></span>Другое</span></label>
+          </div>
+        </div>
+
+        <div class="row when">
+          <div>
+            <label class="lbl" for="from">Заезд</label>
+            <input type="date" id="from">
+          </div>
+          <div>
+            <label class="lbl" for="to">Выезд</label>
+            <input type="date" id="to">
+          </div>
+        </div>
+        <p class="hint" id="hint" role="status"></p>
+
+        <div class="stub">
+          <p class="total" id="total" aria-live="polite">Кто и когда — на бирке выше</p>
+          <a class="btn btn--big" id="go" href="https://t.me/ukate_bot" target="_blank" rel="noopener">Забронировать в Телеграме <span class="ic ic--arrow" aria-hidden="true"></span></a>
+          <p class="after">Откроется Телеграм. Ещё пара вопросов — и заявка у хозяйки.<br><a id="vk-alt" href="https://vk.ru/ukateshenki" target="_blank" rel="noopener">или написать в группе зоогостиницы ВК</a></p>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <section id="kak" aria-labelledby="h-kak">
+    <div class="wrap">
+      <hr class="perf">
+      <h2 id="h-kak" style="margin-top:56px">Как это происходит</h2>
+      <ol class="steps">
+        <li><h3>Заявка</h3><p>Заполняете бирку выше или пишете в Телеграме. Это пара минут, оплата онлайн не нужна.</p></li>
+        <li><h3>Подтверждение</h3><p>Хозяйка уточняет детали и подтверждает даты — ответ придёт в Телеграм. Бронь считается принятой только после подтверждения.</p></li>
+        <li><h3>Проживание</h3><p>Собаки живут в доме вместе с семьёй и другими собаками, у кошки свой «номер». В согласованный день вы забираете питомца.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="sobrat" aria-labelledby="h-sobrat">
+    <div class="wrap">
+      <hr class="perf">
+      <div class="pack">
+        <div>
+          <h2 id="h-sobrat" style="margin-top:56px">Что взять с собой</h2>
+          <p class="lead">Отметьте, что уже собрано. Список сохранится на этом устройстве. Он примерный: что нужно именно вашему питомцу, уточните при заявке.</p>
+        </div>
+        <div class="sheet">
+          <ul class="items" id="items"></ul>
+          <p class="filled" id="filled" aria-live="polite"></p>
+          <button class="reset" type="button" id="reset">Снять все отметки</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="ceny" aria-labelledby="h-ceny">
+    <div class="wrap">
+      <hr class="perf">
+      <h2 id="h-ceny" style="margin-top:56px">Условия и цены</h2>
+      <table class="fare">
+        <caption>Цена за сутки пребывания.</caption>
+        <thead><tr><th scope="col">Кто</th><th scope="col">За сутки</th><th scope="col">Что входит</th></tr></thead>
+        <tbody id="prices"></tbody>
+      </table>
+      <ul class="rules" id="rules"></ul>
+    </div>
+  </section>
+
+  <section id="foto" aria-labelledby="h-foto">
+    <div class="wrap">
+      <hr class="perf">
+      <h2 id="h-foto" style="margin-top:56px">Как у нас</h2>
+      <div class="wall" id="wall"></div>
+      <p class="quiet" id="reviews"></p>
+    </div>
+  </section>
+
+  <section id="kontakty" aria-labelledby="h-kontakty">
+    <div class="wrap">
+      <hr class="perf">
+      <h2 id="h-kontakty" style="margin-top:56px">Контакты</h2>
+      <div class="place">
+        <div class="card">
+          <h3>Зоогостиница «У Кейт»</h3>
+          <dl class="lines" id="lines"></dl>
+          <div class="links">
+            <a class="pill" id="l-vk" href="https://vk.ru/gostimukate" target="_blank" rel="noopener"><span class="ic ic--paw" aria-hidden="true"></span>Группа зоогостиницы в ВК</a>
+            <a class="pill" id="l-kate" href="https://vk.ru/rozmarinekb" target="_blank" rel="noopener"><span class="ic ic--arrow" aria-hidden="true"></span>Написать Кейт в ВК</a>
+            <a class="pill" id="l-bot" href="https://t.me/ukate_bot" target="_blank" rel="noopener"><span class="ic ic--send" aria-hidden="true"></span>Телеграм-бот</a>
+            <a class="pill" id="l-tel" hidden href="#"></a>
+          </div>
+        </div>
+        <div class="map" id="map"><span class="ic ic--pin" aria-hidden="true"></span><span id="map-note">Здесь появится карта, когда впишем адрес.</span></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="year"></span> Зоогостиница «У Кейт»</span>
+    <span>Сайт и бот — <a href="https://t.me/Tool_usebot" target="_blank" rel="noopener">Вадим</a></span>
+  </div>
+</footer>
+
+<script>
+/* ───────────── ДАННЫЕ. Меняется только этот блок. null = данных пока нет. ───────────── */
+const DATA = {
+  draft: false,                         // false — когда всё заполнено: плашка «черновик» исчезнет
+  city: 'под Екатеринбургом',              // из группы ВК
+  phone: '+7 900 210-77-53',            // из группы ВК, Кейт
+  address: 'Частный дом под Екатеринбургом. Точный адрес пришлёт хозяйка, когда подтвердит бронь.',                       // например: 'ул. Примерная, 1'
+  hours: 'Заезд и выезд с 9:00 до 20:00 по договорённости',                         // например: 'Ежедневно с 9 до 21'
+  prices: [
+    { who: 'Собака', price: '800 ₽', note: 'Живёт в доме вместе с семьёй и другими собаками. Дни календарные' },
+    { who: 'Кошка', price: '300 ₽', note: 'Свой «номер»: большая клетка с полкой, лежанкой и лотком' },
+    { who: 'Щенки, кобели без кастрации, собаки, которые писают дома', price: '+ 100 ₽', note: 'Добавка к цене за собаку' },
+    { who: 'Кормление натуралкой из ваших продуктов', price: 'от 100 ₽', note: 'Готовые замороженные порции — разморожу бесплатно' },
+    { who: 'Трансфер по Екатеринбургу', price: '1000 ₽', note: 'В одну сторону, по договорённости' }
+  ],
+  rules: [
+    'Питомец дружелюбен к людям, собакам и кошкам: все живут вместе',
+    'Прививки обязательны: комплексная и от бешенства',
+    'Корм и всё нужное — своё: миски, лежанка, игрушки; для кошки — лоток с наполнителем',
+    'Оплата — в день заезда',
+    'С 28 декабря по 11 января — праздничная цена: 1500 ₽ в день'
+  ],                           // ['Отметки о прививках обязательны', ...]
+  photos: [                            // файлы лежат в папке photo рядом с index.html
+    { file: 'photo/hotel-01.jpg', note: 'Гости живут прямо в доме, вместе с семьёй' },
+    { file: 'photo/hotel-02.jpg', note: 'Игры и игрушки — каждый день' },
+    { file: 'photo/hotel-03.jpg', note: 'Свои и гости — одной стайей' },
+    { file: 'photo/hotel-04.jpg', note: 'У каждого своё место' },
+    { file: 'photo/hotel-05.jpg', note: 'После игр — сон на диване' },
+    { file: 'photo/hotel-06.jpg', note: 'Спим, где мягче' },
+    { file: 'photo/hotel-07.jpg', note: 'Мелкашам — на ручки' }
+  ],
+  reviews: [],                         // [{ text: '…', author: '…' }]
+  vkGroup: 'https://vk.ru/gostimukate',   // группа ЗООГОСТИНИЦЫ. Не путать с группой пристройства vk.ru/ukateshenki
+  vkKate: 'https://vk.ru/rozmarinekb'     // личная страница Кейт: она просит писать сюда
+};
+
+const PACK = [
+  'Паспорт питомца с отметками о прививках',
+  'Привычный корм на весь срок',
+  'Миска',
+  'Для кошки — свой лоток и наполнитель',
+  'Любимая игрушка или подстилка с запахом дома',
+  'Переноска или шлейка',
+  'Записка: чем кормить, какие лекарства, привычки',
+  'Телефон вашего ветеринара'
+];
+/* ───────────── Дальше код: его менять не нужно ───────────── */
+const $ = (s, r = document) => r.querySelector(s);
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const blank = (note) => (DATA.draft ? `<span class="blank">${esc(note)}</span>` : '');
+const fact = (v, note) => (v ? `<span class="fact">${esc(v)}</span>` : blank(note));
+const BOT = 'https://t.me/ukate_bot';
+const pad = (n) => String(n).padStart(2, '0');
+const day = (iso) => { const d = new Date(iso + 'T12:00'); return pad(d.getDate()) + '.' + pad(d.getMonth() + 1) + '.' + d.getFullYear(); };
+const WHO = { cat: 'Кот', dog: 'Пёс', other: 'Другое' };
+
+$('#year').textContent = new Date().getFullYear();
+$('#tape').hidden = !DATA.draft;
+$('#city').innerHTML = DATA.city ? ' в ' + esc(DATA.city) : (DATA.draft ? ' ' + blank('в каком городе') : '');
+
+/* Контакты */
+const rows = [['Адрес', DATA.address, 'впишем адрес'], ['Часы', DATA.hours, 'впишем часы работы'], ['Телефон', DATA.phone, 'впишем телефон']];
+$('#lines').innerHTML = rows.map(([t, v, n]) => `<div><dt>${t}</dt><dd>${fact(v, n)}</dd></div>`).join('');
+if (DATA.phone) { const a = $('#l-tel'); a.hidden = false; a.href = 'tel:' + DATA.phone.replace(/[^\d+]/g, ''); a.textContent = DATA.phone; }
+if (DATA.address) $('#map-note').textContent = DATA.address;
+$('#l-vk').href = $('#vk-alt').href = DATA.vkGroup;
+
+/* Цены и правила */
+$('#prices').innerHTML = DATA.prices.map((p) => `<tr><td>${esc(p.who)}</td><td>${p.price ? esc(p.price) : blank('цена')}</td><td>${p.note ? esc(p.note) : blank('что входит в цену')}</td></tr>`).join('');
+$('#rules').innerHTML = DATA.rules.length
+  ? DATA.rules.map((r) => `<li><span class="ic ic--check" aria-hidden="true"></span>${esc(r)}</li>`).join('')
+  : (DATA.draft ? `<li><span class="ic ic--check" aria-hidden="true"></span>${blank('правила приёма: прививки, возраст, что нельзя привозить')}</li>` : '');
+
+/* Фотографии: настоящий файл есть — показываем, нет — честное место под фото */
+$('#wall').innerHTML = DATA.photos.map((p) => `<figure class="shot"><span class="empty"><span class="ic ic--camera" aria-hidden="true"></span>Здесь будет фото</span><figcaption>${esc(p.note)}</figcaption></figure>`).join('');
+DATA.photos.forEach((p, i) => {
+  const img = new Image();
+  img.alt = p.note; img.loading = 'lazy';
+  img.onload = () => { const f = $('#wall').children[i]; f.prepend(img); f.querySelector('.empty').remove(); };
+  img.src = p.file;
+});
+$('#reviews').innerHTML = DATA.reviews.length
+  ? DATA.reviews.map((r) => `<p>«${esc(r.text)}» — ${esc(r.author)}</p>`).join('')
+  : `Отзывы и фотоотчёты — <a href="${esc(DATA.vkGroup)}" target="_blank" rel="noopener">в группе зоогостиницы ВК</a>.`;
+
+/* Бирка: кто и когда → ссылка на бота с готовыми полями */
+const from = $('#from'), to = $('#to'), go = $('#go'), total = $('#total'), hint = $('#hint');
+function update() {
+  const who = document.querySelector('input[name="who"]:checked')?.value;
+  const a = from.value, b = to.value;
+  const bad = Boolean(a && b && b <= a);
+  hint.innerHTML = bad ? 'Выезд не может быть раньше заезда. <button class="swap" type="button">Поменять даты</button>' : '';
+  const f = bad ? b : a, t = bad ? a : b;
+  const parts = ['start-book'];
+  if (who) parts.push('who-' + who);
+  if (f && t) parts.push('dates-' + f + '_' + t);
+  go.href = (who || (f && t)) ? BOT + '?start=' + parts.join('__') : BOT;
+  const nights = f && t ? Math.round((new Date(t) - new Date(f)) / 864e5) : 0;
+  total.innerHTML = who || (f && t)
+    ? [who ? WHO[who] : '<span>кто — выше</span>',
+        f && t ? `${day(f)} → ${day(t)}` + (nights ? ` <span>· ${nights} ${plural(nights)}</span>` : '') : '<span>даты — выше</span>'
+      ].join(' · ')
+    : 'Кто и когда — на бирке выше';
+}
+function plural(n) { const m = n % 10, h = n % 100; return h >= 11 && h <= 14 ? 'ночей' : m === 1 ? 'ночь' : m >= 2 && m <= 4 ? 'ночи' : 'ночей'; }
+hint.addEventListener('click', (e) => { if (e.target.closest('.swap')) { [from.value, to.value] = [to.value, from.value]; update(); } });
+document.querySelectorAll('input[name="who"]').forEach((r) => r.addEventListener('change', update));
+[from, to].forEach((i) => { i.min = new Date().toISOString().slice(0, 10); i.addEventListener('input', update); });
+document.querySelectorAll('[data-to-form]').forEach((a) => a.addEventListener('click', (e) => {
+  e.preventDefault(); document.querySelector('input[name="who"]').focus({ preventScroll: true });
+  $('#bron').scrollIntoView({ block: 'center' });
+}));
+update();
+
+/* Бирка чуть наклоняется за курсором */
+const tag = $('#bron');
+if (matchMedia('(hover:hover) and (pointer:fine)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  tag.closest('.hero').addEventListener('pointermove', (e) => {
+    const r = tag.getBoundingClientRect();
+    tag.style.setProperty('--tilt', (((e.clientX - r.left) / r.width) - 0.5) * 2.6 + 'deg');
+  });
+  tag.closest('.hero').addEventListener('pointerleave', () => tag.style.setProperty('--tilt', '0deg'));
+}
+
+/* Список сборов: отметки сохраняются, за полную сумку — штамп */
+const KEY = 'ukeyt-pack';
+const list = $('#items');
+list.innerHTML = PACK.map((t, i) => `<li><label class="item"><input type="checkbox" data-i="${i}"><span class="box" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span><span class="txt">${esc(t)}</span></label></li>`).join('');
+let saved = [];
+try { saved = JSON.parse(localStorage.getItem(KEY) || '[]'); } catch {}
+const boxes = [...list.querySelectorAll('input')];
+boxes.forEach((b) => { b.checked = saved.includes(+b.dataset.i); b.addEventListener('change', paint); });
+function paint() {
+  const on = boxes.filter((b) => b.checked).length;
+  $('#filled').textContent = on ? `Собрано ${on} из ${boxes.length}` : '';
+  try { localStorage.setItem(KEY, JSON.stringify(boxes.filter((b) => b.checked).map((b) => +b.dataset.i))); } catch {}
+  const old = $('.stamp');
+  if (on === boxes.length && !old) { const s = document.createElement('span'); s.className = 'stamp'; s.textContent = 'Собрано'; $('.sheet').append(s); }
+  if (on < boxes.length && old) old.remove();
+}
+$('#reset').addEventListener('click', () => { boxes.forEach((b) => (b.checked = false)); paint(); });
+paint();
+</script>
+</body>
+</html>

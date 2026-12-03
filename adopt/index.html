@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>«У Кейт» — собаки и кошки ищут дом. Екатеринбург</title>
+<meta name="description" content="Семья «У Кейт» берёт домой бездомных щенков, собак и котят и ищет им людей. Больше 520 животных уже дома. Здесь — кто ищет дом сейчас и как помочь.">
+<meta name="theme-color" content="#E4CBA6">
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+:root {
+  color-scheme: light;
+  --kraft: #E4CBA6;
+  --kraft-2: #D2B183;
+  --paper: #FFF9EE;
+  --paper-2: #F3E6CF;
+  --ink: #241B14;
+  --ink-2: #4E3F34;
+  --green: #2C5A47;
+  --red: #B43226;
+  --string: #6B4F36;
+  --line: rgba(36, 27, 20, .24);
+  --display: "Oswald", "Bahnschrift", "DIN Alternate", "Roboto Condensed", "Arial Narrow", "PT Sans Narrow", sans-serif-condensed, system-ui, sans-serif;
+  --body: "Golos Text", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--kraft); color: var(--ink); font: 400 17px/1.6 var(--body); scrollbar-color: var(--ink-2) var(--kraft); }
+::selection { background: var(--green); color: var(--paper); }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; border-radius: 6px; }
+a { color: inherit; text-decoration-color: var(--green); text-decoration-thickness: 2px; text-underline-offset: .18em; }
+[hidden] { display: none !important; }
+h1, h2, h3 { margin: 0; font-family: var(--display); font-stretch: 87.5%; font-weight: 700; text-transform: uppercase; line-height: 1.02; letter-spacing: -.015em; text-wrap: balance; }
+h1 { font-size: clamp(2.2rem, 7.4vw, 3.2rem); }   /* имя животного на бирке — самый крупный текст на странице */
+h2 { font-size: clamp(1.85rem, 6.2vw, 3.1rem); }
+.wrap { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
+section { padding: 72px 0 24px; }
+.lead { max-width: 52ch; margin: 18px 0 0; font-size: 1.1rem; color: var(--ink-2); text-wrap: pretty; }
+
+.ic { display: inline-block; width: 1.15em; height: 1.15em; flex: none; background: currentColor; vertical-align: -.22em;
+  -webkit-mask: var(--m) center / contain no-repeat; mask: var(--m) center / contain no-repeat; }
+.ic--arrow { --m: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12h15M13 6l6 6-6 6'/%3E%3C/svg%3E"); }
+.ic--check { --m: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12.5l5 5L20 6.5'/%3E%3C/svg%3E"); }
+.ic--camera { --m: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='7' width='18' height='13' rx='3'/%3E%3Cpath d='M8 7l1.6-3h4.8L16 7'/%3E%3Ccircle cx='12' cy='13' r='4'/%3E%3C/svg%3E"); }
+.ic--home { --m: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-4v-6h-6v6H5a1 1 0 0 1-1-1z'/%3E%3C/svg%3E"); }
+.ic--box { --m: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 8l8-4 8 4v8l-8 4-8-4z'/%3E%3Cpath d='M4 8l8 4 8-4M12 12v8'/%3E%3C/svg%3E"); }
+.ic--heart { --m: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 20s-7-4.6-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.4-7 10-7 10z'/%3E%3C/svg%3E"); }
+.ic--card { --m: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='6' width='18' height='13' rx='3'/%3E%3Cpath d='M3 10.5h18'/%3E%3C/svg%3E"); }
+.ic--paw { --m: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linejoin='round'%3E%3Cellipse cx='12' cy='16.2' rx='4.6' ry='3.7'/%3E%3Ccircle cx='6' cy='10.6' r='1.9'/%3E%3Ccircle cx='10' cy='7' r='1.9'/%3E%3Ccircle cx='14' cy='7' r='1.9'/%3E%3Ccircle cx='18' cy='10.6' r='1.9'/%3E%3C/svg%3E"); }
+
+/* Шапка */
+.top { position: sticky; top: 0; z-index: 5; background: var(--kraft); border-bottom: 2px dashed var(--line); }
+.top .wrap { display: flex; align-items: center; gap: 18px; min-height: 62px; }
+.brand { display: flex; flex: none; align-items: baseline; gap: 12px; margin-right: auto; white-space: nowrap; text-decoration: none; }
+.brand b { font-family: var(--display); font-stretch: 87.5%; font-size: 1.4rem; font-weight: 700; letter-spacing: .02em; text-transform: uppercase; }
+.brand span { display: none; color: var(--ink-2); font-size: .92rem; }
+.nav { display: none; gap: 22px; font-size: .95rem; }
+.nav a { text-decoration: none; color: var(--ink-2); }
+.nav a:hover { color: var(--ink); text-decoration: underline; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: .5em; min-height: 48px; padding: 10px 20px; border: 0; border-radius: 12px;
+  background: var(--red); color: var(--paper); font: 700 1rem/1.2 var(--body); text-decoration: none; cursor: pointer; transition: transform .15s ease-out, background .15s; }
+.btn:hover { background: #9C2A1F; transform: translateY(-1px); }
+.btn:active { transform: translateY(1px) scale(.985); }
+.btn:focus-visible { outline-color: var(--ink); }
+.pill { display: inline-flex; align-items: center; gap: .45em; min-height: 44px; padding: 6px 16px; border: 2px solid var(--green); border-radius: 999px; color: var(--green); background: var(--paper);
+  font-weight: 700; font-size: .92rem; text-decoration: none; transition: transform .15s ease-out; }
+.pill:hover { transform: translateY(-1px); }
+
+/* Важная строка от самой Кейт: животных от населения не принимают */
+.note { order: 3; display: flex; gap: 12px; align-items: flex-start; margin: 4px 0 0; padding: 12px 16px; background: var(--paper); color: var(--ink);
+  border-top: 2px solid var(--ink); border-bottom: 2px solid var(--ink); font-size: .95rem; font-weight: 600; }
+.note .ic { margin-top: .2em; color: var(--green); }
+
+/* Первый экран. На телефоне порядок: заголовок → действие → бирки → пояснение. */
+.hero { padding-top: 28px; }
+.hero .wrap { display: grid; gap: 22px; }
+.say { display: contents; }
+.acts { order: 1; display: flex; flex-wrap: nowrap; align-items: center; gap: 12px; }
+.acts .btn { flex: 1 1 auto; white-space: nowrap; }
+.acts .pill { flex: 1 1 auto; justify-content: center; white-space: nowrap; }
+.sub { order: 4; }
+.pets { order: 2; }
+.note { order: 1; }   /* важное от Кейт — сразу под кнопками, выше бирок */
+
+.pets { position: relative; display: grid; gap: 26px; margin: 0; padding-top: 30px; }
+.pets::before { content: ""; position: absolute; left: -20px; right: -20px; top: 8px; border-top: 2px solid var(--string); transform: rotate(-.4deg); }
+.pet { position: relative; padding: 36px 22px 22px; background: var(--paper); border-radius: 16px; box-shadow: 0 18px 34px -16px rgba(36,27,20,.55);
+  transition: transform .25s ease-out, opacity .25s ease-out, box-shadow .25s ease-out; }
+.pet:nth-child(odd) { transform: rotate(-1deg); }
+.pet:nth-child(even) { transform: rotate(.8deg); }
+.pets:hover .pet:not(:hover), .pets:focus-within .pet:not(:focus-within) { opacity: .55; }
+.pet:hover, .pet:focus-within { z-index: 2; opacity: 1; transform: rotate(0) scale(1.03); box-shadow: 0 30px 44px -20px rgba(36,27,20,.6); }
+.hole { width: 22px; height: 22px; border-radius: 50%; background: var(--kraft); box-shadow: inset 0 2px 3px rgba(36,27,20,.4); }
+.pet .hole { position: absolute; left: 50%; top: 12px; margin-left: -11px; }
+.pet h3 { font-size: clamp(2.6rem, 10vw, 3.6rem); }
+.meta { margin: 8px 0 0; color: var(--green); font-weight: 700; }
+.story { margin: 12px 0 0; color: var(--ink-2); text-wrap: pretty; }
+.links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
+.links a { text-decoration: none; }
+.pet .links { margin-top: 16px; }
+
+.shot { position: relative; margin: 16px 0 0; padding: 8px; background: var(--paper-2); border-radius: 8px; }
+.shot img, .shot .empty { display: block; width: 100%; aspect-ratio: 1 / 1; border-radius: 4px; object-fit: cover; background: var(--kraft-2); }
+.shot .empty { display: grid; place-content: center; gap: 8px; padding: 12px; color: var(--ink); text-align: center; font-size: .92rem; }
+.shot .empty .ic { width: 30px; height: 30px; margin: 0 auto; }
+.after-wall { order: 3; margin: 22px 0 0; color: var(--ink-2); }   /* всегда под стеной бирок */
+
+/* Разделы */
+.perf { border: 0; border-top: 2px dashed var(--line); margin: 56px 0 0; }
+.steps { position: relative; display: grid; gap: 30px; margin: 44px 0 0; padding: 0; list-style: none; counter-reset: s; }
+.steps::before { content: ""; position: absolute; left: 13px; top: 8px; bottom: 8px; border-left: 2px solid var(--string); }
+.steps li { position: relative; padding-left: 56px; counter-increment: s; }
+.steps li::before { content: counter(s); position: absolute; left: 0; top: -4px; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%;
+  background: var(--paper); box-shadow: inset 0 1px 3px rgba(36,27,20,.45); font: 700 .95rem/1 var(--display); font-stretch: 87.5%; }
+.steps h3 { font-size: 1.4rem; }
+.steps p { max-width: 58ch; margin: 8px 0 0; color: var(--ink-2); text-wrap: pretty; }
+
+/* Способы помощи — это тоже бирки: с дыркой, чуть повёрнутые */
+.help { display: grid; gap: 26px; margin-top: 44px; align-items: start; }
+.way { position: relative; padding: 30px 24px 24px; background: var(--paper); border-radius: 16px; box-shadow: 0 14px 28px -18px rgba(36,27,20,.5); transform: rotate(-.7deg); }
+.way::before { content: ""; position: absolute; left: 50%; top: 12px; width: 18px; height: 18px; margin-left: -9px; border-radius: 50%; background: var(--kraft); box-shadow: inset 0 1px 3px rgba(36,27,20,.4); }
+.help > .way:nth-child(even) { transform: rotate(.8deg); }
+.way h3 { font-size: 1.85rem; }
+.way--main h3 { font-size: clamp(2.2rem, 7.4vw, 3.2rem); }
+.way p { margin: 10px 0 0; color: var(--ink-2); text-wrap: pretty; }
+.way .ic { width: 1.6em; height: 1.6em; color: var(--green); margin-bottom: 8px; }
+.way .pill { margin-top: 16px; }
+.card-no { display: inline-block; margin-top: 10px; padding: 8px 12px; background: var(--paper-2); border-radius: 8px; font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: .04em; }
+
+.place { display: grid; gap: 32px; margin-top: 44px; align-items: start; }
+.card { padding: 26px 24px; background: var(--paper); border-radius: 16px; box-shadow: 0 14px 28px -18px rgba(36,27,20,.5); }
+.card h3 { margin-bottom: 8px; font-size: 1.4rem; }
+.lines { display: grid; margin: 8px 0 0; }
+.lines > div { display: grid; grid-template-columns: 104px 1fr; gap: 14px; padding: 13px 0; border-bottom: 2px solid var(--line); }
+.lines > div:last-child { border-bottom: 0; }
+.lines dt { color: var(--ink-2); font-size: .85rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
+.lines dd { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
+
+footer { margin-top: 72px; padding: 30px 0 40px; background: var(--kraft-2); border-top: 2px dashed var(--line); }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; color: var(--ink-2); font-size: .92rem; }
+footer a { color: var(--ink); }
+
+@media (min-width: 560px) {
+  .brand b { font-size: 1.7rem; }
+  .brand span { display: inline; }
+  .nav { display: flex; }
+}
+@media (min-width: 860px) {
+  .wrap { padding: 0 32px; }
+  .acts .btn { flex: 0 1 auto; }
+  .hero .wrap { gap: 34px; }
+  .say { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 18px 56px; align-items: end; }
+  .say h1 { grid-row: span 2; max-width: 16ch; }
+  .acts { order: 3; margin: 0; }
+  .sub { order: 0; }
+  .pets { grid-template-columns: repeat(6, 1fr); gap: 36px 26px; padding-top: 40px; }
+  .pet:nth-child(1), .pet:nth-child(2) { grid-column: span 3; }
+  .pet:nth-child(n+3) { grid-column: span 2; }
+  .pet:nth-child(n+3) h3 { font-size: 2.6rem; }
+  .note { margin-top: 0; }
+  .steps { grid-template-columns: repeat(3, 1fr); gap: 40px; }
+  .steps::before { left: 14px; right: 14px; top: 13px; bottom: auto; border-left: 0; border-top: 2px solid var(--string); }
+  .steps li { padding-left: 0; padding-top: 54px; }
+  .steps li::before { top: 0; }
+  .help { grid-template-columns: repeat(3, 1fr); gap: 28px; }
+  .way:nth-child(2) { transform: rotate(.8deg) translateY(16px); }
+  .way:nth-child(3) { transform: rotate(-.5deg) translateY(32px); }
+  .place { grid-template-columns: minmax(0, 1.2fr); }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top"><b>У Кейт</b><span>собаки и кошки ищут дом</span></a>
+    <nav class="nav" aria-label="Разделы">
+      <a href="#kto">Кто мы</a>
+      <a href="#iskat">Как забрать</a>
+      <a href="#pomoch">Чем помочь</a>
+      <a href="#kontakty">Контакты</a>
+    </nav>
+    <a class="btn" href="https://vk.ru/rozmarinekb" target="_blank" rel="noopener">Написать Кейт</a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero" aria-labelledby="h1">
+    <div class="wrap">
+      <div class="say">
+        <h1 id="h1">Они собраны в дорогу. Не хватает только дома</h1>
+        <div class="acts">
+          <a class="btn" id="write" href="https://vk.ru/rozmarinekb" target="_blank" rel="noopener">Написать в ВК <span class="ic ic--arrow" aria-hidden="true"></span></a>
+          <a class="pill" href="#pomoch"><span class="ic ic--heart" aria-hidden="true"></span>Помочь</a>
+        </div>
+        <div class="sub">
+          <p class="lead">«У Кейт» — обычная семья из Екатеринбурга. Она берёт домой бездомных щенков, собак и котят и ищет им людей. За несколько лет больше 520 животных обрели дом. Ниже — кто ждёт своего человека сейчас.</p>
+        </div>
+      </div>
+
+      <div class="pets" id="pets" aria-label="Кто ищет дом"></div>
+
+      <p class="note"><span class="ic ic--home" aria-hidden="true"></span><span>Мы не принимаем животных от населения: у нас нет отдельного приюта. Бездомных берём домой сами, так же можете сделать вы.</span></p>
+    </div>
+  </section>
+
+  <section id="kto" aria-labelledby="h-kto">
+    <div class="wrap">
+      <hr class="perf">
+      <h2 id="h-kto" style="margin-top:56px">Кто мы</h2>
+      <p class="lead" style="max-width:62ch">«У Кейт» существует несколько лет. Начиналось просто: обычная семья стала брать домой щенков, у которых не было шансов, чтобы найти им дом. Теперь через их дом всегда кто-то проходит — иной раз больше сорока живых душ сразу. Кроме малышей бывают и взрослые отказники, которых предали хозяева.</p>
+      <p class="lead" style="max-width:62ch">Государство за это не платит. Всё держится на своих средствах и помощи неравнодушных — обработка от паразитов, прививки, стерилизация, корма, ветеринары. Лечение одного щенка в стационаре может стоить больше семидесяти тысяч.</p>
+      <p class="after-wall">Уже дома: Джени, Арамис, Оливер и Фейрел, Огрик. <a href="https://vk.ru/ukateshenki?w=wall-115570974_36709" target="_blank" rel="noopener">История нашей помощи</a> есть в группе ВК.</p>
+    </div>
+  </section>
+
+  <section id="iskat" aria-labelledby="h-iskat">
+    <div class="wrap">
+      <hr class="perf">
+      <h2 id="h-iskat" style="margin-top:56px">Как забрать питомца</h2>
+      <ol class="steps">
+        <li><h3>Написать</h3><p>Пишете Кейт <a href="https://vk.ru/rozmarinekb" target="_blank" rel="noopener">в личные сообщения ВК</a> или звоните: <a href="tel:+79002107753">8 900 210-77-53</a>. Она расскажет о животном всё.</p></li>
+        <li><h3>Познакомиться</h3><p>Договариваетесь о встрече и приезжаете знакомиться. Кейт всегда остаётся на связи и потом помогает советом по адаптации.</p></li>
+        <li><h3>Забрать домой</h3><p>Животные отдаются строго после стерилизации, с двух месяцев. До этого каждого дважды обрабатывают от паразитов и прививают.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="pomoch" aria-labelledby="h-pomoch">
+    <div class="wrap">
+      <hr class="perf">
+      <h2 id="h-pomoch" style="margin-top:56px">Чем помочь</h2>
+      <div class="help">
+        <div class="way way--main">
+          <span class="ic ic--home" aria-hidden="true"></span>
+          <h3>Забрать друга</h3>
+          <p>У нас всегда есть щенки и подростки на выбор. Напишите — расскажем, кто сейчас ждёт и как проходит знакомство.</p>
+          <a class="pill" href="https://vk.ru/rozmarinekb" target="_blank" rel="noopener">Написать в ВК</a>
+        </div>
+
+        <div class="way">
+          <span class="ic ic--card" aria-hidden="true"></span>
+          <h3>Помочь деньгами</h3>
+          <p>Карта помощи на нужды, Сбер:</p>
+          <p><span class="card-no">5469 1600 1394 5501</span><br>Держатель — Екатерина Лео. Т.</p>
+          <p>Отчёты о тратах выкладываются в группе.</p>
+          <a class="pill" href="https://vk.ru/topic-115570974_36525808" target="_blank" rel="noopener"><span class="ic ic--check" aria-hidden="true"></span>Открыть отчёты</a>
+        </div>
+
+        <div class="way">
+          <span class="ic ic--box" aria-hidden="true"></span>
+          <h3>Привезти корм и лекарства</h3>
+          <p>Бездомышам нужны хорошие корма и витамины, обработка от паразитов и прививки. Что нужно прямо сейчас — спросите у Кейт.</p>
+          <a class="pill" href="https://vk.ru/rozmarinekb" target="_blank" rel="noopener">Спросить в ВК</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="kontakty" aria-labelledby="h-kontakty">
+    <div class="wrap">
+      <hr class="perf">
+      <h2 id="h-kontakty" style="margin-top:56px">Контакты</h2>
+      <div class="place">
+        <div class="card">
+          <h3>«У Кейт», Екатеринбург</h3>
+          <dl class="lines">
+            <div><dt>Телефон</dt><dd><a href="tel:+79002107753">8 900 210-77-53</a>, Кейт</dd></div>
+            <div><dt>По всем вопросам</dt><dd><a href="https://vk.ru/rozmarinekb" target="_blank" rel="noopener">Личная страница в ВК</a></dd></div>
+            <div><dt>Группа</dt><dd><a href="https://vk.ru/ukateshenki" target="_blank" rel="noopener">vk.ru/ukateshenki</a></dd></div>
+            <div><dt>Ищут дом</dt><dd><a href="https://vk.ru/market-115570974" target="_blank" rel="noopener">Карточки животных</a></dd></div>
+            <div><dt>Фото</dt><dd><a href="https://vk.ru/albums-115570974" target="_blank" rel="noopener">Альбомы всех подопечных</a></dd></div>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="year"></span> «У Кейт»</span>
+    <span>Сайт — <a href="https://t.me/Tool_usebot" target="_blank" rel="noopener">Вадим</a></span>
+  </div>
+</footer>
+
+<script>
+/* ───────────── ДАННЫЕ. Меняется только этот блок. Тексты взяты из группы пристройства ВК 26.11.2026, фото — из неё же 28.11.2026. ───────────── */
+const DATA = {
+  vkGroup: 'https://vk.ru/ukateshenki',      // группа
+  vkKate: 'https://vk.ru/rozmarinekb',       // личная страница: «по всем вопросам пишите сюда»
+  phone: '8 900 210-77 53',
+  animals: [                                 // file — фото в папке photo рядом с index.html
+    { name: 'Мутьен', kind: 'пёс, 2023 года рождения', file: 'photo/muthen.jpg',
+      story: 'Хозяйственный, спортивный, своенравный и очень красивый. Вакцинирован, кастрирован. Хорошо ходит на поводке, спокойно ездит в машине и очень привязан к людям.' },
+    { name: 'Хирияв', kind: 'котёнок, 4–5 месяцев', file: 'photo/hiriyav.jpg',
+      story: '«Хирияв» по-аварски значит «Любимый». Из четверых выжил один. Очень ласковый: так просит внимания, что держит рукава зубами, чтобы человек не уходил.' },
+    { name: 'Ута', kind: 'девочка, около 2,5 лет', file: 'photo/uta.jpg',
+      story: 'Ласковая, застенчивая девочка. Снова ищет дом: её вернули спустя два года. Недостаточность ферментов поджелудочной — лекарства с каждым приёмом пищи, всю жизнь. Дома ведёт себя прекрасно, ладит с кошками, в машине ездит хорошо.' },
+    { name: 'Леголас', kind: 'пёс, осень 2023', file: 'photo/legolas.jpg',
+      story: 'Подброшен в подъезд щенком: сестричка нашла дом, а он ждёт. Очень ласковый и активный, не крупный. Наблюдается у ветеринара из-за коленных чашечек. Боится нового, но быстро привыкает: лифт и машина уже нормально.' },
+    { name: 'Маразмусь, Жмусь и Жрусь', kind: 'котята, 4–5 месяцев', file: 'photo/kittens.jpg',
+      story: 'Рыжий мальчик, персиковая девочка и чёрный мальчик. Ласковые. Обработаны от блох и глистов, поставлена первая прививка.' }
+  ]
+};
+/* ───────────── Дальше код: его менять не нужно ───────────── */
+const $ = (s, r = document) => r.querySelector(s);
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const KATE = esc(DATA.vkKate);
+
+$('#year').textContent = new Date().getFullYear();
+$('#pets').innerHTML = DATA.animals.map((a) => `
+  <article class="pet" tabindex="0" aria-label="${esc(a.name)}">
+    <span class="hole" aria-hidden="true"></span>
+    <h3>${esc(a.name)}</h3>
+    <p class="meta">${esc(a.kind)}</p>
+    <p class="story">${esc(a.story)}</p>
+    <figure class="shot"><span class="empty"><span class="ic ic--camera" aria-hidden="true"></span>Фото появится здесь</span></figure>
+    <div class="links"><a class="pill" href="${KATE}" target="_blank" rel="noopener"><span class="ic ic--paw" aria-hidden="true"></span>Спросить о нём в ВК</a></div>
+  </article>`).join('');
+DATA.animals.forEach((a, i) => {
+  if (!a.file) return;
+  const img = new Image();
+  img.alt = a.name; img.loading = 'lazy';
+  img.onload = () => { const f = $('#pets').children[i].querySelector('.shot'); f.prepend(img); f.querySelector('.empty').remove(); };
+  img.src = a.file;
+});
+const wall = $('#pets');
+wall.insertAdjacentHTML('afterend',
+  `<p class="after-wall">Список живой: кто-то уже нашёл дом, кого-то ещё не успели показать. Актуальные карточки лежат в разделе <a href="https://vk.ru/market-115570974" target="_blank" rel="noopener">«Сейчас ищут дом»</a> в группе.</p>`);
+</script>
+</body>
+</html>
